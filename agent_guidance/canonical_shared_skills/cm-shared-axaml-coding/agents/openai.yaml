@@ -1,0 +1,4 @@
+interface:
+  display_name: "AXAML Coding"
+  short_description: "Apply repository Avalonia UI conventions"
+  default_prompt: "Use $cm-shared-axaml-coding to implement this Avalonia UI change."

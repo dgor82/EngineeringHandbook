@@ -1,0 +1,9 @@
+# Commands and pointer gestures
+
+**Commands for tappable items in templates** — don't use `x:Name` + code-behind click handlers inside `ItemsControl` templates. Use `Command` binding with `$parent[ItemsControl].((VMType)DataContext).CommandName` and `CommandParameter="{Binding}"`. **Exception:** when the tap target sits over a control that owns a pan/pinch/scroll gesture, a `Button` marks the pointer press handled and swallows the underlying gesture — use a `Border` with code-behind pointer handling instead so the press still reaches the gesture beneath while a tap still selects.
+- For a tap target that stays put (e.g. an `ItemsControl` row inside a `ScrollViewer` driving pull-to-refresh), `Border + Tapped` suffices: `Tapped` auto-cancels once the finger leaves the tap tolerance, so a drag scrolls and a tap selects.
+- For a tap target that **translates with the content during the gesture** (e.g. a marker over the zoomable map surface, repositioned every pan frame), `Tapped` does **not** work: it measures finger travel relative to the pressed element, which is moving with the finger, so a pan is never recognised as a drag. Handle `PointerPressed`/`PointerReleased` and measure travel yourself in a **stable** coordinate space (`e.GetPosition(this)` against the view), selecting only below a small threshold.
+
+Document the reason with a comment at the call-site.
+
+**Set `Background="Transparent"` on bare controls that handle pointer events** — a `TextBlock`, `Border`, `Panel`, or `Grid` with a *null* (unset) `Background` only hit-tests where it actually paints, so `Tapped`/`PointerPressed` handlers fire inconsistently (e.g. taps land on a `TextBlock`'s rendered count but not the surrounding word, or pass straight through the empty area of a star-sized column). Give any such control an explicit `Background="Transparent"` so its full layout rectangle becomes hit-testable. `Transparent` still receives pointer events; only a `null` brush is skipped.

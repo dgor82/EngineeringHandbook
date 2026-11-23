@@ -1,0 +1,7 @@
+# Counterfactual validation
+
+For a test that claims to guard a specific mechanism (e.g., a lock, `Subject.Synchronize()`, a guard clause), verify that it fails without that mechanism. During implementation, temporarily remove the mechanism, run the test and restore the production code. If the test still passes, fix or delete the vacuous test. For an inspection-only review, assess existing evidence and report any unverified claim without editing code. Mechanism-specific guidance:
+- **SemaphoreSlim / lock tests**: Design for observable races — concurrent callers should produce inconsistent results (e.g., multiple file writes, wrong count) when the lock is removed. Use `ManualResetEventSlim` as a gate (not `Barrier`, which starves the ThreadPool).
+- **`Subject.Synchronize()` tests**: A thread-safe observer (e.g., `Interlocked.Increment`) won't detect missing serialization. Instead, detect *overlapping* observer calls: increment a concurrent-call counter on entry, assert it never exceeds 1, decrement on exit. Use `Thread.SpinWait` to widen the overlap window.
+- **`volatile` / snapshot-to-local tests**: These are memory model guarantees that cannot be reliably unit-tested. The JIT/CPU on modern hardware typically provides strong enough ordering that tests pass with or without `volatile`. Document these as code-review-level guarantees, not test-level.
+- **`#if DEBUG` traps**: Tests that test code that compiles differently in DEBUG vs RELEASE need to mirror the corresponding preprocessing directive lest they become vacuous or fail.

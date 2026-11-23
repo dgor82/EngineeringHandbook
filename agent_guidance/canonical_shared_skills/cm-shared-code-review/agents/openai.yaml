@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Review C# changes and tests against shared conventions"
+  default_prompt: "Use $cm-shared-code-review to review this change against the project's coding and testing conventions."

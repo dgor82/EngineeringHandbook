@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Design"
+  short_description: "Apply the client-app design language"
+  default_prompt: "Use $cm-shared-ui-ux-design to design or refine this client UI."

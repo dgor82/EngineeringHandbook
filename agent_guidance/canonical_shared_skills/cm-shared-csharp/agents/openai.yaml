@@ -1,0 +1,4 @@
+interface:
+  display_name: "C# Coding"
+  short_description: "Apply shared C# design and coding conventions"
+  default_prompt: "Use $cm-shared-csharp to apply the project's C# conventions to this implementation."

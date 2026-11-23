@@ -1,0 +1,29 @@
+---
+name: cm-shared-testing
+description: >
+  Design, write, refactor and assess .NET tests. Use when choosing test strategy, reproducing a bug, adding regression coverage, assessing what a test proves or verifying a change for delivery.
+---
+
+# Testing
+
+From the consuming repository root, open `.agents/skill-references/cm-shared-testing/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+
+Start with the public contract and neighbouring tests. What plausible mistake would the new test catch? Could it still pass if the action never happened? Exercise the action and derive its expected outcome independently of the implementation. For an absence such as zero charges, establish that billing ran and had an opportunity to charge.
+
+Choose the smallest boundary that can demonstrate the changed behaviour and its relevant failure paths. Include a real dependency when the result relies on its contract or wiring. For a bug fix, reproduce the observed result and establish the failing regression test before changing the implementation. When writing C# tests, also apply the [C# conventions](../cm-shared-csharp/SKILL.md).
+
+Use the project's test framework. The examples use xUnit and Moq. Read the guidance for each decision as it arises.
+
+- Investigating a reported defect or a falsely passing test → [Reproduction and regression](references/regressions.md).
+- Choosing a test level, finding missing coverage or deciding which dependency to exercise → [Test boundaries and coverage](references/boundaries.md).
+- Setting up mocks, shared fixtures, per-test scopes, seeded data or domain values → [Fixtures and test data](references/fixtures.md).
+- Organising a test class, grouping cases or extracting shared helpers → [Test structure](references/structure.md).
+- Naming a unit or integration test → [Test names](references/naming.md).
+- Checking a named outcome, comparing objects or asserting an asynchronous exception → [Assertions and equivalence](references/assertions.md).
+- Checking a GUI journey or running a release smoke test → [Journeys and smoke tests](references/journeys.md).
+- Selecting expensive runs, investigating a stalled suite or verifying delivery → [Running and interpreting checks](references/runs.md).
+- Simulating a pending task, fault or delay → [Async faults and timing](references/async-faults.md).
+- Adding overlapping cases, merging tests or assessing the value of a suite → [Test compression](references/compression.md).
+- Claiming a test guards a specific mechanism, including locking, observer serialisation and build-dependent behaviour → [Counterfactual validation](references/counterfactuals.md).
+
+Run the focused tests with the repository runner, or use `dotnet test <test-project>`. Check that the assertions distinguish the named behaviour and that each case contributes coverage. Where a test claims to protect a specific mechanism, apply the counterfactual check.

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Design Discussion"
+  short_description: "Guide a deliberate feature design dialogue"
+  default_prompt: "Use $cm-shared-design-discussion to explore and record this feature design."
+policy:
+  allow_implicit_invocation: false

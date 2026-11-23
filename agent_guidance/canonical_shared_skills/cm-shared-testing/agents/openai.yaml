@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testing"
+  short_description: "Design, write and assess reliable tests"
+  default_prompt: "Use $cm-shared-testing to apply the project's testing conventions to this implementation or review."
