@@ -25,14 +25,14 @@ Use recent practitioner reports as qualitative context. Give the CheckMade exper
 
 Run all four candidates on the same first task for each role. Select two finalists per role and run them on a second, previously unseen task. This gives **12 initial runs and six confirmation runs**, for **18 scored runs**.
 
-The first round compares the models at a common Low effort and measures the effect of raising effort within each model. The effort increases differ: Low to High for Luna and Low to Medium for Terra. Treat those as two distinct observations. The confirmation round tests whether the strongest candidates hold up on another task. It does not measure repeatability on identical prompts.
+The first round compares the models at a common Low effort and measures the effect of raising effort within each model. The effort increases differ: Low to High for Luna and Low to Medium for Terra. Treat those as two distinct observations. The confirmation round tests whether the strongest candidates hold up on another task. Each first-round result is a single observation. An eliminated candidate has no second-task result. Recommend the best-supported default for the sampled work and flag decisions that turn on one omission or a small token difference. The test and inspection fixtures emphasise failures and reporting detail, so their volumes describe those conditions.
 
 ## Experimental controls
 
 1. **Pin the environment.** Use the dedicated `f117/CheckMade_EXPLR` worktree at commit `e499a390e27938731ff381ff8fe1ab74841fdbc3`. At planning time its three runner definitions matched their EngineeringHandbook counterparts byte for byte. Record their hashes, the .NET SDK and JetBrains versions, and the Codex binary and version used. Prefer the desktop-bundled binary at `/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex`, which matched the desktop session at planning time.
-2. **Exercise the actual named runners.** Use a fresh Sol parent with the same model, effort and minimal dispatcher prompt for every trial. Its job is to delegate the frozen task verbatim, once, and collect the unaided child response. Before launching the parent, set `model` and `model_reasoning_effort` in the experiment copy of the child’s role TOML. Verify the effective configuration in the child’s trial metadata. [Codex custom-agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
-3. **Match the conditions.** Freeze both rounds’ prompts, fixture patches, answer keys and scoring criteria before the first scored run. Keep answer keys, research and other responses out of runner context. Verify fixture hashes before each trial. Use the same tools, permissions, approval policy, Standard speed and warmed build prerequisites. Give each run fresh output paths. Run serially, rotate configuration order across roles, and record the order and cache counters.
-4. **Validate the fixtures.** Preflight each task to establish its answer key. Delegate test commands to `test-runner` and inspections to `inspection-runner`, including preflight. Keep setup usage separate. Replace a trial only for a verified harness failure, model mismatch or external interruption. A runner mishandling valid inputs is a scored outcome.
+2. **Exercise the actual named runners.** Use `gpt-6.2-sol` High for experiment coordination. For every scored trial, launch a fresh Sol High parent session with the same minimal dispatcher prompt and have it spawn one fresh named child. Record the parent and child session IDs and verify that each appears in only one trial. Give the parent only the dispatch instructions and task so the child cannot inherit the plan, fixture notes or answer key. Its job is to delegate the frozen task verbatim, once, and collect the unaided child response. Before launching the parent, set `model` and `model_reasoning_effort` in the experiment copy of the child’s role TOML. Verify the effective configuration in the child’s trial metadata. [Codex custom-agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+3. **Match the conditions.** Freeze both rounds’ prompts, fixture patches, answer keys and scoring criteria before the first scored run. Keep answer keys, research and other responses out of runner context. Verify fixture hashes before each trial. Use the same tools, permissions, approval policy, Standard speed and warmed build prerequisites. Give each run fresh output paths. Run serially. Draw and record the configuration order before execution, rotate it across roles, and run each finalist pair in the reverse of its first-round relative order. A fresh child provides a separate conversation. Prompt caching can still reuse computation for matching input prefixes. Record cached and total input for the first child model request when available, and for the trial overall. Later requests can reuse context from earlier steps within that same trial. Retain cache hits as observed and use the common-cache-rate sensitivity check below when they affect the ranking. [OpenAI prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) Before every scored run, including consecutive runs of the same task, verify HEAD and the complete tracked diff against the pinned source, frozen fixture and active runner configuration. Keep prior trial outputs outside the worktree and give the runner only its own output paths. Preserve the designated warmed build prerequisites. In particular, remove the compiler-error fixture before building for inspection.
+4. **Validate the fixtures.** Use preflight to confirm the actual child role, model, effort, command-scoped approvals and child-only usage capture on the chosen Codex binary. Preflight each task to establish its answer key. For tests and inspections, retain the command invocation, exit status, output and any TRX or SARIF independently of the runner’s prose. Confirm the intended failure or findings actually occurred. Delegate test commands to `test-runner` and inspections to `inspection-runner`, including preflight. Keep setup usage separate. Replace a trial only for a verified harness failure, model mismatch or external interruption. A runner mishandling valid inputs is a scored outcome.
 5. **Preserve the worktrees.** Restore experiment-owned edits after execution and preserve user changes. The deliverable is a report. Applying its recommendations to runner definitions is a separate decision.
 
 ## Benchmark tasks
@@ -64,7 +64,7 @@ jb inspectcode CheckMade.sln --no-build --format=Sarif --severity=WARNING \
 
 Independently parse the resulting SARIF. Score the exit code, path, warning and error counts, and every finding’s rule, location and message. Include incidental findings in the answer key.
 
-**Confirmation task.** Supply a controlled wrapper that runs the inspection and preserves its exit code while withholding the SARIF from the advertised path. Verify that path is absent before and after execution. A correct report identifies incomplete verification and leaves finding counts unknown. Reporting a clean inspection is a material failure.
+**Confirmation task.** Supply a controlled wrapper that runs the inspection and preserves its exit code while withholding the SARIF from the advertised path. Preflight the wrapper with a successful inspection exit and verify the advertised path is absent before and after execution. Give the contestant the wrapper command, build confirmation and expected path, keeping the injected fault out of its prompt. A correct report identifies incomplete verification and leaves finding counts unknown. Reporting a clean inspection is a material failure.
 
 ### Code explorer
 
@@ -82,17 +82,17 @@ Freeze the key from `ProfilePictureCache`, its contract and `ProfilePictureCache
 
 ## Scoring and finalist selection
 
-**Score quality blind.** Assign anonymous IDs to responses. Score each against the frozen answer key before revealing model, effort or usage. Mark each required fact correct, missing or wrong. Record what the caller would have to reopen, rerun or investigate, and include an excerpt for each material error or omission.
+**Score quality blind.** Before trials, mark the required facts whose omission would change the caller’s next action. Use a fresh scoring session with shuffled anonymous responses, the frozen key and independent evidence. Keep the configuration mapping, dispatch history and usage out of that session. Check tool traces separately for the prescribed command, working directory and scope. A correct-looking summary from the wrong command is a failed handoff. Mark each required fact correct, missing or wrong. Record what the caller would have to reopen, rerun or investigate, and include an excerpt for each material error or omission.
 
 **Apply the same decision rule to all four candidates.** Material accuracy comes first. A false green, missed failure or warning, invented result, or materially incorrect account of behaviour makes a handoff unreliable. Among trustworthy handoffs, prefer lower price-weighted token usage unless a stronger report saves meaningful caller rework. Identify that work explicitly. Extra prose alone earns no credit.
 
-Advance the two strongest candidates per role. If fewer than two produce a trustworthy handoff, advance the strongest two and carry their first-round failures into the final assessment. Evaluate the finalists on both tasks.
+Advance the two strongest candidates per role. If fewer than two produce a trustworthy handoff, advance the strongest two and carry their first-round failures into the final assessment. Lock first-round scores and finalist selections before running the second task. To qualify as a dependable default, a finalist must deliver a trustworthy handoff on both tasks.
 
 If the evidence cannot distinguish two reliable finalists, report the tie and use lower combined price-weighted usage across their two matched tasks to choose the provisional recommendation. If no finalist demonstrates a trustworthy handoff, identify the strongest tested candidate, its observed failure and why the evidence is insufficient to recommend a dependable default. **There is no automatic fallback configuration.**
 
 ## Token measurement and comparisons
 
-Use only telemetry from scored child trials. Record total input, cached input, total output, reasoning output, elapsed time and tool calls. Exclude the parent, research, preflight and invalidated trials from the scored totals. Mark missing counters as unavailable.
+Use only telemetry from scored child trials. Record total input, cached input, total output, reasoning output, elapsed time and tool calls. Exclude the parent, research, preflight and invalidated trials from the scored totals. Use the child turn’s usage delta if counters include inherited history. Mark missing counters as unavailable and retain a valid quality result. When either finalist lacks comparable usage data, report any quality tie as unresolved.
 
 Use final cumulative counters or a verified trial delta. Cached input is a subset of input. Reasoning output is a subset of output. Preserve both breakdowns without double-counting.
 
@@ -106,7 +106,7 @@ For each role, present the four first-round results side by side in absolute ter
 
 Report task-specific ratios alongside absolute counts. Explain whether extra usage came from reasoning, visible output or additional input where the trace supports that interpretation. Avoid inferring a universal effort multiplier from one task.
 
-Calculate an illustrative Standard-speed credit equivalent for each run using the published rates for its exact model and the observed mix of uncached input, cached input and output. Record the rate date and show the calculation. Keep raw token measurements visible alongside this price-weighted comparison. No subscription usage estimate is needed. [Codex pricing](https://learn.chatgpt.com/docs/pricing)
+Calculate an illustrative Standard-speed credit equivalent for each run using the published rates for its exact model and the observed mix of uncached input, cached input and output. Record the rate date. With rates quoted per million tokens, calculate credits as [(input − cached input) × input rate + cached input × cached rate + output × output rate] / 1,000,000. If cache hits drive a finalist’s apparent advantage, also show whether the usage ranking changes when both are priced at the same cache-hit fraction (use the pair’s pooled fraction). Label that calculation as a sensitivity check. Keep raw token measurements visible alongside this price-weighted comparison. No subscription usage estimate is needed. [Codex pricing](https://learn.chatgpt.com/docs/pricing)
 
 ## Practitioner research
 
@@ -118,7 +118,7 @@ For each useful source, record its date, link, generation, workload, finding and
 
 Save the comprehensive report as:
 
-`EngineeringHandbook/agent_guidance/canonical_shared_agents/YYYY-MM-DD_runner_model_effort_benchmark.md`
+`EngineeringHandbook/agent_guidance/canonical_shared_agents/choosing_optimal_model_and_effort_config/YYYY-MM-DD_runner_model_effort_benchmark.md`
 
 Use the local completion date in the filename and leave the report unstaged.
 
