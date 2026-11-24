@@ -6,7 +6,7 @@ description: >
 
 # Design Discussion
 
-From the consuming repository root, open `.agents/skill-references/cm-shared-design-discussion/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-design-discussion/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
 
 A guided, in-depth dialogue for designing a substantial new feature by hand. The user drives; you accompany, probe, and pressure-test. This is deliberate craftsmanship, not rapid implementation — no code gets written here, only design thinking.
 

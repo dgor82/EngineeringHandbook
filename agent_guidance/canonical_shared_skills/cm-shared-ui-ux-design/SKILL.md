@@ -6,7 +6,7 @@ description: >
 
 # UI/UX Design Language
 
-From the consuming repository root, open `.agents/skill-references/cm-shared-ui-ux-design/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-ui-ux-design/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
 
 Use a documented design system when available. Read the rules for the affected components and inspect one working example. If there is no guide, inspect adjacent screens for established components and tokens. On a first screen, start with native controls, a small consistent spacing and type scale, and the states below.
 

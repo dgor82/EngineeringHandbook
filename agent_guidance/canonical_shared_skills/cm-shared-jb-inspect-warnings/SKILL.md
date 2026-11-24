@@ -6,7 +6,7 @@ description: >
 
 # JetBrains Inspect-Code Warnings
 
-From the consuming repository root, open `.agents/skill-references/cm-shared-jb-inspect-warnings/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-jb-inspect-warnings/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
 
 Use ReSharper's solution-wide inspections via the `jb` CLI when implementing, fixing or reviewing code. Account for every WARNING-or-higher inspection, including warning classes the C# compiler misses. Follow the repository's verification gates.
 

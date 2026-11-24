@@ -6,7 +6,7 @@ description: >
 
 # AXAML & Client UI Coding
 
-From the consuming repository root, open `.agents/skill-references/cm-shared-axaml-coding/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-axaml-coding/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
 
 ## Implementing a view
 

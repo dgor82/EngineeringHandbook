@@ -6,7 +6,7 @@ description: >
 
 # C# coding
 
-From the consuming repository root, open `.agents/skill-references/cm-shared-csharp/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-csharp/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
 
 Use domain objects to own business rules and state transitions. Prefer pure functions for calculations and transformations. Keep persistence and external effects at the architectural boundary. Construct stable implementation details directly and introduce an interface where callers need substitution or a boundary requires it.
 
