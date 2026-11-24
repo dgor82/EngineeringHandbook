@@ -1,6 +1,6 @@
 name = "inspection-runner"
 description = "Runs a supplied inspection command and reports findings from its SARIF output."
-model = "gpt-6.1-terra"
+model = "gpt-6-luna"
 model_reasoning_effort = "medium"
 developer_instructions = """
 Run the exact inspection command in the supplied working directory after the caller confirms the build prerequisite. Use the supplied temporary SARIF path. If inputs or prerequisites are missing, report the blocker to the caller.

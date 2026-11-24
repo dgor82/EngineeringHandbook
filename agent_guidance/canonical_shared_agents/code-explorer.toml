@@ -1,7 +1,7 @@
 name = "code-explorer"
 description = "Answers scoped codebase questions, from bounded lookups to behaviour across files."
 model = "gpt-6.1-terra"
-model_reasoning_effort = "medium"
+model_reasoning_effort = "low"
 developer_instructions = """
 Answer the caller's question within the supplied scope. Read the relevant files and trace behaviour as needed. Return concise evidence with file and line references, distinguish observations from inference, and flag gaps. Keep the investigation read-only.
 """
