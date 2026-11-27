@@ -4,8 +4,8 @@
 
 ## DI Necessity Test
 - Can be pure function → static/extension method or local function
-- Implementation detail (value objects, simple entities, local utilities) → instantiate with `new()`
-- Architectural dependency (external systems, cross-cutting, needs mocking) → constructor injection
+- Implementation detail (e.g., value objects, simple entities, local utilities) → instantiate with `new()`
+- Architectural dependency (e.g., external systems, cross-cutting services or collaborators that need test doubles) → constructor injection
 - Need polymorphism or mocking → define an interface. Otherwise register the concrete type directly.
 
 Prefer a delegate for a simple single-operation abstraction.
@@ -24,4 +24,4 @@ Prefer a delegate for a simple single-operation abstraction.
 
 **Captive dependencies.** A singleton factory can retain a scoped repository and its stale cache across requests. Scope the consumer with its dependency or resolve that dependency within each unit of work.
 
-**IDisposable:** Don't implement when meaningless. Process-lifetime singletons don't need disposal — use explicit domain methods (`Stop()`, `Disconnect()`) instead.
+**IDisposable:** Don't implement when meaningless. Process-lifetime singletons don't need disposal — use explicit domain methods such as `Stop()` or `Disconnect()` instead.

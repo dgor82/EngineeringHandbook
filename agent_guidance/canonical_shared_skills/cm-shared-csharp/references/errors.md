@@ -1,7 +1,7 @@
 # Errors and guard clauses
 
 - For a recoverable business-rule failure, return an explicit success/failure value such as `Result<T>`. Use an existing result type when available. A small domain-specific result can carry the value or failure reason.
-- Contract violation or truly exceptional condition → exceptions (guard clauses, `ArgumentException`, `InvalidOperationException`)
+- Contract violation or truly exceptional condition → throw an exception, such as `ArgumentException` or `InvalidOperationException`, using a guard clause where appropriate
 - User input validation with user-facing messages → `Result<T>` (expected business logic, not exceptional)
 - Key insight: don't wrap exceptions in `Result<T>` — exceptions flow through .NET infrastructure;
 

@@ -1,4 +1,4 @@
 # Async faults and timing
 
 - **Simulating async faults**: Never use `Task.Yield()` to simulate an async fault — continuation timing is non-deterministic under CPU pressure, causing flaky tests. Use `TaskCompletionSource` and call `SetException` after the code under test has returned, guaranteeing the task was still pending when checked.
-- Drive time and scheduling from the test. Advance a fake clock through waits and use a completion signal to coordinate tasks. Where real completion matters, wait for a positive condition with a generous upper bound and finish as soon as it holds. To prove an effect was absent, drive the operation to a known completion point before checking.
+- Drive time and scheduling from the test. For example, advance a fake clock through waits or use a completion signal to coordinate tasks. Where real completion matters, wait for a positive condition with a generous upper bound and finish as soon as it holds. To prove an effect was absent, drive the operation to a known completion point before checking.

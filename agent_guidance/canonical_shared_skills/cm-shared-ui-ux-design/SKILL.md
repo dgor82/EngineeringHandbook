@@ -16,11 +16,11 @@ Before designing a screen or recovery path, consider why the person is here, wha
 
 1. **Hierarchy and rhythm.** Lead from title to section to detail. Use tighter spacing within related content and larger gaps between groups.
 2. **Empty states.** Explain what an empty list means and offer the next action when one exists. Distinguish “no items yet” from “no search results.”
-3. **Loading and progress.** Give input an immediate visible response, before starting work that depends on the network or grows with the data. Check on a representative workload that the feedback renders in time to prevent an accidental second tap. An action button can show a busy state while an initial list load can use a progress indicator.
+3. **Loading and progress.** Give input an immediate visible response, before starting work that depends on the network or grows with the data. Check on a representative workload that the feedback renders in time to prevent an accidental second tap. For example, an action button can show a busy state while an initial list load can use a progress indicator.
 4. **Glanceable status.** Combine colour with a label, shape or position. Keep the meaning of each status colour consistent.
 5. **Action hierarchy.** Give the highest-priority action the strongest emphasis. Make navigation rows and tappable cards recognisable, and give destructive actions an appropriate confirmation.
 6. **Motion.** Use brief transitions to explain a change, such as a chevron rotating as details expand. Respect platform motion preferences.
-7. **Progressive disclosure.** Show a useful summary first, then provide a path to details. A master-detail pane can keep list context visible.
+7. **Progressive disclosure.** Show a useful summary first, then provide a path to details. For example, a master-detail pane can keep list context visible.
 8. **Feedback.** Confirm the outcome of an action. Keep validation beside the field, show a recoverable error where the user can act, and keep success feedback brief.
 9. **Icons.** Use a consistent icon vocabulary and pair unfamiliar symbols with words. Give icon-only controls an accessible name and desktop tooltips.
 
@@ -36,8 +36,8 @@ Update the design-system rule alongside changes to a shared component's contract
 
 Pick density per surface by what the surface is *for*:
 
-- **Task / monitoring / detail surfaces** (a dashboard, an item detail, a guided wizard) lean mobile-like even on desktop: grouped cards, generous space, one obvious primary action, drill-in.
-- **Bulk-administration surfaces** (setup tables, rosters, large data lists) legitimately stay dense and table-first on desktop — that density *is* the right design for high-volume admin work, not a shortcut.
+- **Task / monitoring / detail surfaces** (e.g., dashboards, item details and guided wizards) lean mobile-like even on desktop: grouped cards, generous space, one obvious primary action, drill-in.
+- **Bulk-administration surfaces** (e.g., setup tables, rosters and large data lists) legitimately stay dense and table-first on desktop — that density *is* the right design for high-volume admin work, not a shortcut.
 
 Both dense tables and spacious cards need useful empty states, progress, status and feedback.
 
@@ -45,11 +45,11 @@ Both dense tables and spacious cards need useful empty states, progress, status 
 
 - **Hover feedback** on every interactive element — the desktop analogue of mobile's pressed state.
 - **Right-click context menus** for row/item actions, so common operations don't force a select-then-click-a-separate-button two-step.
-- **Keyboard navigation and shortcuts** — Tab order, Enter to open/confirm, Esc to dismiss, arrow-key list traversal.
+- **Keyboard navigation and shortcuts** such as a logical Tab order, Enter to open or confirm, Esc to dismiss and arrow-key list traversal.
 - **Tooltips** for icon-only controls and truncated or abbreviated data.
 - **Master-detail panes** — a persistent list + detail pane is the desktop-native equivalent of mobile's full-screen drill-in; prefer inline detail panels and inline editors over a modal window per edit where the action is non-destructive.
 - **Resizable / sortable columns** and compact pointer targets, since a pointer is precise.
 
 ### Translating touch interactions
 
-A mobile bottom sheet can become an anchored picker, inline panel or blocking desktop dialog. Put a floating add action in a visible desktop toolbar, and offer refresh through a command or live updates. Size hit areas for the input device. Preserve the action’s purpose when choosing its platform-specific form.
+For example, a mobile bottom sheet can become an anchored picker, inline panel or blocking desktop dialog. Put a floating add action in a visible desktop toolbar, and offer refresh through a command or live updates. Size hit areas for the input device. Preserve the action’s purpose when choosing its platform-specific form.

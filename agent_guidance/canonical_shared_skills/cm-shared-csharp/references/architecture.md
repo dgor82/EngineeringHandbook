@@ -1,7 +1,7 @@
 # Architecture and domain boundaries
 
-- System organisation (DI, clean architecture, SOLID) → OOP
-- Implementation detail (data transforms, pipelines, pattern matching) → FP
+- System organisation (e.g., DI, clean architecture, SOLID) → OOP
+- Implementation detail (e.g., data transforms, pipelines, pattern matching) → FP
 
 - **DDD** with ubiquitous language
 - **Composition over inheritance**: use interfaces for polymorphism (avoid default implementations); compose for DRY. Pragmatic exceptions for lower-level code or flat hierarchies or abstract entities (domain model). Sub-typing should not be conflated with implementation sharing.

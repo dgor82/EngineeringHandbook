@@ -8,7 +8,7 @@ Require a caller-owned business choice explicitly. Use a named argument when a l
 Extract into named constants. The name must convey the semantic purpose, not restate the value. `MaxRetries = 3` is good; `Three = 3` or `ConnectTimeout5000 = 5000` is pointless. Place private constants at the end of the class/file scope.
 
 ## Units
-Always make units explicit — in constants, variables, parameters, and return types. Prefer strong types over naming conventions, and naming conventions over bare numbers: `timeout = TimeSpan.FromMilliseconds(500)` > `timeoutMillis = 500` > `timeout = 500`.
+Always make units explicit — in constants, variables, parameters, and return types. Prefer strong types over naming conventions, and naming conventions over bare numbers. For example: `timeout = TimeSpan.FromMilliseconds(500)` > `timeoutMillis = 500` > `timeout = 500`.
 
 ## Optional Members
 Non-collection optional members use `null`; optional collections use empty (never nullable collections).

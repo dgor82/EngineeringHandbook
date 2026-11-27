@@ -3,6 +3,7 @@
 - Use `AGENTS.md` for conventions and non-obvious constraints that apply whenever an agent works in its scope. State each rule once at the narrowest scope that covers everyone who needs it. Add nested instructions only where a subtree has distinct requirements.
 - Put task-specific workflows and verification steps in skills, command usage in `--help`. Link to authoritative project documentation when an agent needs design or domain details.
 - Write for someone without conversation context. State how to decide when a rule applies. Avoid lists of current consumers and details already evident from the implementation.
+- When writing or editing guidance, mark illustrative cases with “for example” and signal non-exhaustive lists with “such as” or “e.g.”
 
 ## Skill ownership
 

@@ -6,7 +6,7 @@ Check the supported offering, retirement plans, dependencies and recurring costs
 
 ## Preserve meaning through a transformation
 
-Check the output with its intended consumer. Verify that units, metadata, source identity, ordering and relationships survive. For documents and diagrams, compare the rendering with the source, including where labels or figures belong. Keep the original passage findable. Preserve qualifications that change the conclusion. Mark uncertainty at the specific value, and require independent support before supplying a consequential name, number or formula. Leave an unresolved value open when evidence runs out.
+Check the output with its intended consumer. Verify that units, metadata, source identity, ordering and relationships survive. For example, compare a rendered document or diagram with its source to check that labels and figures still appear where they belong. Keep the original passage findable. Preserve qualifications that change the conclusion. Mark uncertainty at the specific value, and require independent support before supplying a consequential name, number or formula. Leave an unresolved value open when evidence runs out.
 
 Where an external rule constrains a design, check the applicable terms, territory and conditions against the product's actual use. Distinguish silence from an explicit restriction and a service's contractual consequence from a legal one. Record the decisive facts, practical effect and remaining uncertainty so the decision can be revisited when the facts change.
 

@@ -1,6 +1,6 @@
 # Persistence and format compatibility
 
-**SQL Cartesian product explosion:** Joining multiple independent one-to-many relationships against the same parent table in a single query produces multiplicative row counts (50 roles × 20 zones = 1,000 rows, not 70). Each additional independent axis compounds the explosion. Fix: split independent axes into separate queries and stitch results in application code. Axes that are FK-scoped to each other (e.g., facilities scoped to a zone via `facility.zone_id`) can safely share a query.
+**SQL Cartesian product explosion:** Joining multiple independent one-to-many relationships against the same parent table in a single query produces multiplicative row counts (e.g., 50 roles × 20 zones yields 1,000 rows). Each additional independent axis compounds the explosion. Fix: split independent axes into separate queries and stitch results in application code. Axes that are FK-scoped to each other (e.g., facilities scoped to a zone via `facility.zone_id`) can safely share a query.
 
 ## Domain Polymorphism
 Choose the persisted representation from the subtype queries and integrity constraints. For example, PostgreSQL JSONB can hold subtype-specific fields when the common indexed columns remain relational.

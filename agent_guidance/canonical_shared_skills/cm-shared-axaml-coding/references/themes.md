@@ -16,6 +16,6 @@ Setting only `:pointerover` (leaving the base presenter background to FluentThem
 
 **Resource scope.** A style merged at application startup can be missing in a standalone preview. If a class works at runtime but appears unresolved in the previewer, check the view’s style includes and referenced assembly. Include a class-only dictionary where needed. Keep expensive font and geometry resources at application scope. Check each referenced geometry key against the loaded resources.
 
-**Theme and density.** Use theme-aware brush resources for values that change with dark/light mode. A converter that creates a brush from the current colour can freeze that colour across a theme switch. For a control shared between platform hosts, resolve platform-specific dimensions through `DynamicResource` when a nearer view style would override the host's setters. Verify the control in each supported theme and host.
+**Theme and density.** Use theme-aware brush resources for values that change with dark/light mode. For example, a converter that creates a brush from the current colour can freeze that colour across a theme switch. For a control shared between platform hosts, resolve platform-specific dimensions through `DynamicResource` when a nearer view style would override the host's setters. Verify the control in each supported theme and host.
 
 **Template precedence.** If a setter has no effect on a Fluent control, inspect the active control template for the theme resource bound to that part. Override that resource at the appropriate scope.

@@ -6,7 +6,7 @@ Choose reference or value semantics first, then use a record when generated valu
 - Simple value object → `record class` (positional syntax OK)
 - Performance-critical or local tiny value, no validation → `readonly record struct`
 - Entity (identity by ID) → `class`
-- Strongly-typed value objects: wrapping primitives (e.g., FullName, EmailAddress); implicit operators only for construction (primitive → wrapper), never dereferencing; explicit `.Value` at boundaries. A raw `string` could be a URL, an email, a SQL query, or a person's name — nothing prevents mixing them up. And `name: string` is ambiguous: full name? first? last? Wrap in meaningful types: `FullName`, `EmailAddress`, `ProductId`, `Url`. This makes code self-documenting, prevents misuse, and gives a natural home for validation and formatting.
+- Strongly-typed value objects: wrapping primitives (e.g., FullName, EmailAddress); implicit operators only for construction (primitive → wrapper), never dereferencing; explicit `.Value` at boundaries. A raw `string` could be a URL, an email, a SQL query, or a person's name — nothing prevents mixing them up. And `name: string` is ambiguous: full name? first? last? Wrap values in meaningful types such as `FullName`, `EmailAddress`, `ProductId` or `Url`. This makes code self-documenting, prevents misuse, and gives a natural home for validation and formatting.
 - For domain variants with distinct data, use native unions or closed hierarchies.
 - Avoid: `record struct` without `readonly` (counter-intuitively mutable);
 - Avoid: `struct` for validated value objects (allows invalid default state)
