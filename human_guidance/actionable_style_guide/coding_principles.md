@@ -199,11 +199,11 @@ In projects that use `ILogger` with `Serilog`, structured log properties use `Cu
 `UiString`s sometimes need to be exposed to developers. The `UiString.GetFormattedEnglish()` therefore uses `CultureInfo.InvariantCulture` in its `string.Format()` call.
 
 #### Line Breaks
-- For source code and other text files, enforce Unix-style LF line endings via each repository's `.gitattributes` using `eol=lf`. `CRLF` thus shouldn't ever sneak into our repos.
-- - We explicitly do not have any need for `Environment.NewLine` instead keep using `\n`, see [CheckMade example](https://github.com/CheckMadeLtd/CheckMade/issues/248#issuecomment-3707222335) (no public access)
+- For source code and other text files, enforce Unix-style LF line endings via each repository's `.gitattributes` using `eol=lf`. `CRLF` thus shouldn't ever sneak in.
+- Use `\n` where the output format calls for LF (explicitly no need for `Environment.NewLine`, see [CheckMade example](https://github.com/CheckMadeLtd/CheckMade/issues/248#issuecomment-3707222335)) (no public access)
 
 #### US vs. UK English
-- Across our repositories we stick to US English for consistency of spelling with most software libraries.
+- Use US English in code for consistency with most software libraries.
 - The default for user-facing English is UK English (US English would have to be introduced as a separate language via resource file)
 
 ### 2) User-facing 

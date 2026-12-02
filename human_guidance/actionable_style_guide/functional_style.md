@@ -11,7 +11,7 @@
 
 ## The Mixed Paradigm Approach
 
-Across our repositories, we take a mixed paradigm approach, using OOP for domain modelling and system organisation at the larger scale (SOLID, Dependency Injection, etc.) while borrowing heavily from FP for implementation details (e.g. immutable value types, most methods are pure functions, etc.).
+This guide takes a mixed paradigm approach, using OOP for domain modelling and system organisation at the larger scale (SOLID, Dependency Injection, etc.) while borrowing heavily from FP for implementation details (e.g. immutable value types, most methods are pure functions, etc.).
 
 This approach allows us to benefit from decades of best practices and patterns for using OOP in the Enterprise context, while gaining many benefits of functional programming. As John Carmack argued so well in [this article](http://sevangelatos.com/john-carmack-on/), there are incremental benefits to be gained from moving towards functional style coding even within a traditional OOP language! 
 

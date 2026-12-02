@@ -24,9 +24,9 @@
 
 Software development is not simply about following a set of prescribed rules; it involves navigating complex trade-offs and understanding the historical contexts of various practices. 
 
-The insights in this document don't replace CheckMade's style guide and architecture documentation, but rather complement them by providing deeper context, history and nuance for why certain approaches were chosen and when they might be adapted. By understanding both the rules and their rationale, developers can make more thoughtful decisions when faced with the inevitable gray areas that arise in complex software projects.
+The insights in this document don't replace a project's style guide and architecture documentation, but rather complement them by providing deeper context, history and nuance for why certain approaches were chosen and when they might be adapted. By understanding both the rules and their rationale, developers can make more thoughtful decisions when faced with the inevitable gray areas that arise in complex software projects.
 
-This document represent hard-won wisdom from industry veterans with decades of experience across different programming paradigms, platforms, and organizational structures. This document deliberately explores the gray areas and complexities that often don't fit neatly into prescriptive guidelines but nevertheless inform thoughtful software development.
+This document represents hard-won wisdom from industry veterans with decades of experience across different programming paradigms, platforms, and organizational structures. This document deliberately explores the gray areas and complexities that often don't fit neatly into prescriptive guidelines but nevertheless inform thoughtful software development.
 
 ## The Journey of Developer Maturity
 
@@ -40,13 +40,13 @@ Software development mastery follows a pattern similar to the Japanese martial a
 
 3. **Ri (Separate)**: Advanced developers integrate principles so deeply that they transcend formal structures. They can innovate beyond established patterns, having internalized the underlying principles that guided the original rules.
 
-This model helps explain why CheckMade's style guide is valuable, but also why it must be applied with judgment rather than dogmatically. It also explains why senior developers might seem to "break the rules" in ways that actually demonstrate deeper understanding rather than carelessness.
+This model helps explain why a style guide is valuable, but also why it must be applied with judgement rather than dogmatically. It also explains why senior developers might seem to "break the rules" in ways that actually demonstrate deeper understanding rather than carelessness.
 
 The professional journey in software engineering isn't about simply accumulating knowledge about languages and frameworks, but about developing judgment about when and how to apply different approaches.
 
 ### Understanding the Layers Below
 
-One crucial aspect of developer growth not explicitly stated in our style guide is the importance of understanding the level immediately beneath the one at which you're working. For CheckMade's .NET developers, this means having at least a working understanding of the CLR, memory management patterns, and how garbage collection works.
+One crucial aspect of developer growth easy to overlook when following a style guide is the importance of understanding the level immediately beneath the one at which you're working. For .NET developers, this means having at least a working understanding of the CLR, memory management patterns, and how garbage collection works.
 
 This knowledge becomes particularly relevant when:
 - Diagnosing unexpected performance bottlenecks
@@ -58,7 +58,7 @@ While not every developer needs to write assembly code, everyone benefits from u
 
 ### Cross-Paradigm Learning
 
-CheckMade's approach emphasizes C# with functional programming principles. However, there's substantial value in exploring radically different programming paradigms. Exposure to languages with fundamentally different approaches—whether purely functional languages like Haskell, logic-based languages like Prolog, or dynamically typed languages like Ruby—expands a developer's conceptual toolkit.
+This handbook emphasizes C# with functional programming principles. However, there's substantial value in exploring radically different programming paradigms. Exposure to languages with fundamentally different approaches—whether purely functional languages like Haskell, logic-based languages like Prolog, or dynamically typed languages like Ruby—expands a developer's conceptual toolkit.
 
 Daniel describes how exploring Scheme, Rust and Smalltalk changed the questions he asks about everyday C# code in [What Other Computing Traditions Can Teach Us](curiosity_essay.md).
 
@@ -84,7 +84,7 @@ Daniel describes how exploring Scheme, Rust and Smalltalk changed the questions 
 
 ### The Evolution of Code Review
 
-CheckMade's [continuous integration workflow](../../../CheckMadeWiki/devOPs/cicd/cicd_workflow.md) (no public access) includes specific practices around code reviews and branch management, but understanding the historical context adds valuable perspective:
+For example, the CheckMade [continuous integration workflow](../../../CheckMadeWiki/devOPs/cicd/cicd_workflow.md) (no public access) includes specific practices around code reviews and branch management, but understanding the historical context adds valuable perspective:
 
 The pull request (PR) workflow now common across the industry originated with GitHub's need to handle submissions from unknown contributors to open source projects. Before this, established teams used different review mechanisms ranging from pair programming to post-commit reviews.
 
@@ -92,7 +92,7 @@ When commercial software teams adopted GitHub's PR model for internal developmen
 
 ### Truly Continuous Integration
 
-CheckMade aspires to true continuous integration, where:
+A team practicing continuous integration aims for three things.
 - Most feature branches are short-lived
 - Integration happens frequently
 - The main branch remains deployable at all times
@@ -102,7 +102,7 @@ Many teams claim to practice CI while maintaining long-lived feature branches an
 - Earlier discovery of integration issues
 - More frequent feedback on how changes interact with the larger system
 
-These insights have shaped CheckMade's approach to branch management and integration, balancing thorough code review with frequent integration.
+Short-lived branches help teams combine thorough code review with frequent integration.
 
 ## Architecting for Uncertainty
 
@@ -114,13 +114,13 @@ When deciding what to implement first in a new project, three common approaches 
 2. **Business Value-First**: Deliver whatever provides maximum business value immediately (classic Agile approach)
 3. **Risk-First**: Address the most uncertain or risky aspects of the project first
 
-CheckMade often favours the risk-first approach, particularly for innovative projects with significant technical or domain uncertainties. This means tackling the aspects of the system that keep you up at night—whether those are technical risks, knowledge gaps, or critical business assumptions that need validation.
+The risk-first approach can be useful, particularly for innovative projects with significant technical or domain uncertainties. This means tackling the aspects of the system that keep you up at night—whether those are technical risks, knowledge gaps, or critical business assumptions that need validation.
 
 This approach doesn't necessarily conflict with delivering business value, but it recognizes that addressing major risks early often saves significant rework later, even if it means delaying some immediately valuable features.
 
 ### The Tension Between YAGNI and Anticipatory Design
 
-CheckMade's architecture attempts to navigate the tension between two seemingly contradictory principles:
+Architectural design often involves two competing principles:
 
 1. **YAGNI (You Ain't Gonna Need It)**: Avoid building features or flexibility you don't currently need, as championed by the Pragmatic Programmer
 2. **Anticipatory Design**: Design with future changes in mind, as advocated in Design Patterns literature
@@ -131,11 +131,11 @@ In practice, experienced architects recognize that both principles have merit in
 - Use YAGNI when the cost of adding flexibility later is low
 - Use anticipatory design when future needs are highly predictable or when retrofitting would be prohibitively expensive
 
-CheckMade handles this tension by designing clear boundaries between components while keeping internal implementations simple, allowing for future extension without speculative complexity.
+Clear component boundaries and simple implementations leave room for future extension without speculative complexity.
 
 ### Technical Debt as a Tool
 
-While CheckMade generally strives for high code quality, it's important to recognize that technical debt isn't always negative—sometimes it's a conscious investment decision. The key distinction is between:
+Technical debt can be a conscious investment decision. Two forms matter here:
 
 1. **Unconscious Technical Debt**: Incurred through poor practices or lack of experience, without awareness of the future costs
 2. **Strategic Technical Debt**: Deliberately taken on with clear understanding of the trade-offs involved
@@ -149,7 +149,7 @@ The key is making these decisions consciously, rather than drifting into debt th
 
 ## Documentation: Purpose-Driven Approach
 
-CheckMade distinguishes between different types of documentation based on their intended audience and longevity:
+We distinguish between different types of documentation based on their intended audience and longevity:
 
 1. **Decision Support Documents**: Created to facilitate specific decisions and may be archived after the decision is made
 2. **Architectural Documentation**: Long-lived documentation describing system structure and rationale
@@ -167,4 +167,4 @@ Software development at its highest level involves balancing competing forces:
 - Speed of delivery vs. technical excellence
 - Abstract principles vs. pragmatic realities
 
-CheckMade's approach acknowledges these tensions without pretending they can be resolved through simple rules. Instead, it cultivates judgement about when to apply different practices based on context-specific factors.
+Our approach acknowledges these tensions without pretending they can be resolved through simple rules. Instead, it cultivates judgement about when to apply different practices based on context-specific factors.

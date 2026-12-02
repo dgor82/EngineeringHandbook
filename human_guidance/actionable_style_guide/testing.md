@@ -81,7 +81,7 @@ Use use-case tests, system-integration tests and manual click-throughs as needed
 
 ### Test Code
 
-- Use the project's established test stack across test types. For CheckMade .NET tests, use C# and xUnit, with Moq where a test needs a mock.
+- Use the project's established test stack across test types, typically C# and xUnit, with Moq where a test needs a mock.
 - Name a unit test for the rule it establishes and an integration test for the specific scenario and outcome. Every test needs an assertion or verification that proves its name, whether the assertion is written inline or in a helper. Perform the action that triggers the behaviour and await asynchronous assertions. [Examples of what assertions establish](../background_and_deep_dives/engineering_concepts/testing_tradeoffs.md#what-assertions-establish)
 - Derive expected values from the contract or source data. Assert exact values where the facts are fixed. For genuinely variable output, check the format and evaluate the required meaning against explicit criteria. For an absence or zero result, establish that the operation ran and could have produced the effect.
 - Check the state that matters when domain equality compares only identity. Keep the action and expected result visible when extracting repeated setup or assertion mechanics.

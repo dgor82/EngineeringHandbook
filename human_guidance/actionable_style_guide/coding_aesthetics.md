@@ -7,8 +7,8 @@
   - For collection members: do NOT make it nullable in most cases, instead use an empty collection to represent no value. An empty collection doesn't require explicit not-null checks, iterating through an empty one simply returns no result. 
 - For very simple, one-method interface/class without dependencies, prefer use of a delegate (see Nutshell-12, p. 178)
 - When initialising Dictionaries, use new, succinct syntax: `[3] = "three"` instead of `{ 3, "three" }` for each entry (Nutshell-12, p. 206)
-- Avoid very simple factories that only pass runtime arguments but don't have complex creation logic (from DI PPP p. 105). Instead, use [method injection](tech_specific/dotnet_ecosystem/pitfalls_di.md#constructor-and-factory-pitfalls). See [#315](https://github.com/CheckMadeLtd/CheckMade/issues/315) (no public access) for examples that were fixed.
-- Omit the `Async` suffix from method names in our repositories.
+- Avoid very simple factories that only pass runtime arguments but don't have complex creation logic (from DI PPP p. 105). Instead, use [method injection](tech_specific/dotnet_ecosystem/pitfalls_di.md#constructor-and-factory-pitfalls). See [#315](https://github.com/CheckMadeLtd/CheckMade/issues/315) (no public access) for CheckMade examples that were fixed.
+- Omit the `Async` suffix from method names.
 - Prefix boolean names with `Is`, `Has` or `Can`. Start factory method names with `Create` or `Build`. Use braces even for single-line loops and conditionals.
 - Give fixed business rules named constants. Require caller-owned business choices explicitly. A library can offer an overridable conventional default. Label an otherwise opaque argument at the call site, for example `includeArchived: true`. Name constants for their purpose and place private constants at the end of the type.
 - Make units explicit. Prefer a type such as `TimeSpan` and include the unit in the name when a primitive is required, for example `timeoutMillis`.

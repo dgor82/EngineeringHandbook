@@ -2,8 +2,7 @@
 
 ## The True Meaning of Design by Contract
 
-CheckMade uses Design by Contract (DbC) principles, but there are common misconceptions about how responsibilities are distributed. The proper understanding involves a clear division of responsibilities:
-
+We use Design by Contract (DbC) principles, and avoid common misconceptions about how responsibilities are distributed. The proper understanding involves a clear division of responsibilities:
 - **Caller's Duty**: Follow the contract by providing valid inputs that meet preconditions
 - **Callee's Duty**: Enforce the contract by validating inputs and failing fast when preconditions aren't met
 
@@ -24,4 +23,4 @@ A common misconception is equating Design by Contract with Defensive Programming
 - **Design by Contract**: Fails fast and visibly when contracts are violated, making problems immediately obvious
 - **Defensive Programming**: Attempts to "work around" invalid inputs, potentially hiding issues and making debugging much harder
 
-CheckMade explicitly avoids defensive programming except in specific security contexts (like sanitizing user inputs to prevent injection attacks). By failing fast when contracts are violated, the system prevents cascading failures that would be much harder to diagnose.
+Explicitly avoid defensive programming except in specific security contexts (like sanitizing user inputs to prevent injection attacks). Validate untrusted input at the system boundary. Within the system, fail fast on contract violations to prevent cascading failures that are harder to diagnose.

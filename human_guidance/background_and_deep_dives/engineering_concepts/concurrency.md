@@ -3,15 +3,13 @@
 
 DRAFT
 
-Concise description of the different levels of concurrency in our solution and our handling of them. 
+Describe the levels of concurrency in a database-backed application, using CheckMade for examples.
 - [ ] Include definitions of terms 
 - [ ] Refer to the missing await in function entry as an example. See comment in code. 
-- [ ] restricted instances to 1 / caching / future upgrade - see [Review: is it time to allow multiple function instances?](https://github.com/CheckMadeLtd/CheckMade/issues/394) (no public access)
 
-- [ ] azure guarantees / our assumptions - processes / instances vs threads  etc. see [Understand Application Server Concurrency](https://github.com/CheckMadeLtd/CheckMade/issues/157#issuecomment-2293150856) (no public access)
+- [ ] Azure guarantees and application assumptions about processes, instances and threads. See [Understand Application Server Concurrency](https://github.com/CheckMadeLtd/CheckMade/issues/157#issuecomment-2293150856) (no public access)
 - [ ] db: one “system transaction” per request . Document default ACID Isolation setting 
 - [ ] for the above, link to all relevant issues and discussions 
-    - [ ] e.g. [2024-07-21 State vs. Cache / Potential Concurrency Issues](https://github.com/CheckMadeLtd/CheckMade/discussions/155) (no public access)
 - [ ] Reading PoEAA, I'm wondering:
     - [ ] what is the default setting for the level of isolation (from ACID) for PostgreSQL? Strict or lax? See pp. 73-74
     - [ ] I'm assuming on every request a new DB connection is opened. Is this considered normal / best practice or a potential bottleneck? PoEAA recommends using a database connection pool (p. 80, but I suspect this may be outdated advice) 

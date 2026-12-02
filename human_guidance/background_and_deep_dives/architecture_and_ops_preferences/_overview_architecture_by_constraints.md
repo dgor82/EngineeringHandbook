@@ -1,9 +1,9 @@
 
 # Architecture by Constraints
 
-CheckMade builds software for complex, changing domains. Well-defined domain concepts and rules give users a system whose behaviour they can learn and rely on. The architectural choices below limit the technologies and interacting parts engineers have to understand at once, so they can predict what a change will affect and keep the system maintainable as it grows.
+For enterprise software projects of medium to high complexity, I recommend the architectural constraints below. Well-defined domain concepts and rules give users a system whose behaviour they can learn and rely on. The architectural choices below limit the technologies and interacting parts engineers have to understand at once, so they can predict what a change will affect and keep the system maintainable as it grows.
 
-## Constraints / Choices
+## Recommended constraints
 
 We maintain a comprehensive, **automated test suite** because the correctness of software can only be mathematically proven in very limited cases, and at enormous cost. This constraint—that we must write tests—actually accelerates development, despite the extra efforts, by catching bugs before they compound. [Testing trade-offs](../engineering_concepts/testing_tradeoffs.md)
 

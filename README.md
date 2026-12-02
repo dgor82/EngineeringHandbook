@@ -1,17 +1,17 @@
-# CheckMade Engineering Handbook
+# Daniel's Engineering Handbook
 
-CheckMade is a commercial, investor-backed product, and we keep its source code private. This handbook is our way of giving back to the developer community by sharing hard-won lessons from writing software by hand and setting up coding agents.
+I share lessons here from writing software by hand and setting up coding agents across several projects.
 
 - [Human guidance](human_guidance/) includes a practical style guide and deeper reading for engineers writing code or reviewing agent output.
 - [Agent guidance](agent_guidance/) includes setup templates, reusable skills and task-specific guidance for coding agents.
 
 Some advice appears in both sections on purpose. Each version is written for its audience so it can be used on its own.
 
-Thanks for bearing with the occasional link to an internal CheckMade repository. We keep these references for context and mark each one with `(no public access)`.
+Thanks for bearing with the occasional link to an internal CheckMade repository. I include such references as illustrative examples that are accessible only to my colleagues at CheckMade - they are each marked with `(no public access)`. CheckMade is a commercial, investor-backed project, its repositories therefore need to stay private. 
 
 ## Thanks to the open source community
 
-We rely on the work of these communities. Thank you to the maintainers and contributors for the demanding, often invisible work of keeping these projects reliable and secure.
+Across my .NET projects, I rely on the work of these communities. Thank you to the maintainers and contributors for the demanding, often invisible work of keeping these projects reliable and secure. Sharing this Engineering Handbook is a small way of giving back. 
 
 - [Avalonia UI](https://github.com/AvaloniaUI/Avalonia), [ReactiveUI](https://github.com/reactiveui/ReactiveUI) and [Rx.NET](https://github.com/dotnet/reactive)
 - [PostgreSQL](https://github.com/postgres/postgres) and [Npgsql](https://github.com/npgsql/npgsql)

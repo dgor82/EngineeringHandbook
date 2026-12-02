@@ -39,7 +39,7 @@ Selection belongs to the control or model that can account for every input. In a
 
 ## Schedulers and reactive state
 
-Schedulers govern a particular portion of the data flow. A ReactiveCommand can deliver results and execution notifications on the UI scheduler while assignments inside its asynchronous body run on a worker. Similarly, scheduling a collection binding's final output leaves upstream callbacks free to race while mutating shared state. CheckMade's Updates and To-Dos feeds moved their collection-mutating subscriptions onto one scheduler to serialise access to the lists and deduplication sets. [CheckMade feed scheduling fix](https://github.com/CheckMadeLtd/CheckMade/commit/43565d272ebf6745523d2c69be1895bfc2c3d0ac) (no public access)
+Schedulers govern a particular portion of the data flow. A ReactiveCommand can deliver results and execution notifications on the UI scheduler while assignments inside its asynchronous body run on a worker. Similarly, scheduling a collection binding's final output leaves upstream callbacks free to race while mutating shared state. CheckMade's Updates and To-Dos feeds moved their collection-mutating subscriptions onto one scheduler to serialise access to the lists and deduplication sets. See e.g. [CheckMade feed scheduling fix](https://github.com/CheckMadeLtd/CheckMade/commit/43565d272ebf6745523d2c69be1895bfc2c3d0ac) (no public access)
 
 ## Session boundaries
 
