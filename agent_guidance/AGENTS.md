@@ -24,10 +24,10 @@ A consuming repository can extend a shared skill with its own references. Under 
 
 ## Updating consuming repositories
 
-The maintainer copies and updates [shared skills](agent_guidance/canonical_shared_skills/) and [runners](agent_guidance/canonical_shared_agents/) manually in the repositories that use them (or makes changes to these files simultaneously across repos). The small number of local checkouts and the expected stability of the shared guidance keep this manageable.
+The maintainer copies and updates [shared skills](canonical_shared_skills/) and [shared agnets (runners)](canonical_shared_agents/) manually in the repositories that use them (or makes changes to these files simultaneously across repos). The small number of local checkouts and the expected stability of the shared guidance keep this manageable.
 
 ## Defined Agents (Runners)
 
-Keep the canonical TOML definitions for custom subagents in [canonical_shared_agents](agent_guidance/canonical_shared_agents/). Copy them verbatim by hand into the consuming repository’s `.codex/agents/` directory. Use the same runner name in the filename and the TOML `name` field. [Codex custom agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
+Keep the canonical TOML definitions for custom subagents in [canonical_shared_agents](canonical_shared_agents/). Copy them verbatim by hand into the consuming repository’s `.codex/agents/` directory. Use the same runner name in the filename and the TOML `name` field. [Codex custom agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
 
 In the consuming repository’s `AGENTS.md` or skills, say when to delegate and name the subagent to spawn. Give the subagent the repository root or working directory and a concrete question, review scope or exact command as applicable. Include prerequisites and expected output paths for verification commands. The subagent returns evidence and blockers, and the parent interprets the result and owns remediation. [Codex delegation triggers](https://learn.chatgpt.com/docs/agent-configuration/subagents#triggering-subagent-workflows)
