@@ -26,7 +26,7 @@ A consuming repository can extend a shared skill with its own references. Under 
 
 ## Updating consuming repositories
 
-Use [cm-project-update-local-repos](../.agents/skills/cm-project-update-local-repos/SKILL.md) to propagate shared skill and runner changes to local consuming repositories.
+Use [cm-project-update-local-repos](../.agents/skills/cm-project-update-local-repos/SKILL.md) to propagate changes to the root `AGENTS.md` template, shared skills and runners to local consuming repositories.
 
 ## Defined Agents (Runners)
 
