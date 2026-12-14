@@ -33,13 +33,13 @@ These use cases overlap, and each lists suggested starting points. As you work, 
 - **Add a domain concept or business rule.** Start with [behaviour ownership](references/behaviour-ownership.md) and [domain types](references/domain-types.md). Check [errors](references/errors.md) when validation can fail and [equality](references/equality.md) when instances will be compared.
 - **Integrate an external service.** Use [architecture](references/architecture.md) to place the adapter and [dependencies](references/dependencies.md) to wire it into callers. Check [async](references/async.md) for asynchronous calls, [errors](references/errors.md) for the failure contract and [retries](references/retries.md) when calls can be retried.
 - **Change a database query or read model.** Check [persistence](references/persistence.md) for join shape or subtype storage, [LINQ](references/linq.md) for sequence operations and [collections](references/collections.md) for the result contract.
-- **Fix stale or inconsistent shared state.** Trace [cache invalidation](references/cache-consistency.md), [dependency lifetimes](references/dependencies.md) and [async completion](references/async.md) where they affect which value reaches the caller. Use the [testing guidance](../cm-shared-testing/SKILL.md) to reproduce the failure.
+- **Fix stale or inconsistent shared state.** Trace [cache invalidation](references/cache-consistency.md), [dependency lifetimes](references/dependencies.md) and [async completion](references/async.md) where they affect which value reaches the caller. Use the [test code guidance](../cm-shared-test-code/SKILL.md) to reproduce the failure.
 - **Change screen navigation or bound state.** Establish the [ViewModel lifetime](references/navigation-lifetimes.md) and [who owns the state](references/behaviour-ownership.md). For Avalonia bindings or reactive properties, follow the [Avalonia guidance](../cm-shared-axaml-coding/SKILL.md) where installed.
-- **Fix a regression.** Start with the [testing guidance](../cm-shared-testing/SKILL.md) to choose a boundary and an assertion that reproduces the bug. Follow the decision index for the mechanism the fix changes.
+- **Fix a regression.** Start with the [test code guidance](../cm-shared-test-code/SKILL.md) to choose a boundary and an assertion that reproduces the bug. Follow the decision index for the mechanism the fix changes.
 
 ## Reference index by decision
 
-Each C# reference appears once in this index. Open each matching reference as its decision arises. For a bug fix or when designing, writing or refactoring tests, also use the [testing guidance](../cm-shared-testing/SKILL.md). For edits to Avalonia views, converters or UI-bound ViewModels, use the [Avalonia guidance](../cm-shared-axaml-coding/SKILL.md) where installed.
+Each C# reference appears once in this index. Open each matching reference as its decision arises. For a bug fix or when designing, writing or refactoring tests, also use the [test code guidance](../cm-shared-test-code/SKILL.md). For edits to Avalonia views, converters or UI-bound ViewModels, use the [Avalonia guidance](../cm-shared-axaml-coding/SKILL.md) where installed.
 
 ### Structure and ownership
 

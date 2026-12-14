@@ -10,7 +10,7 @@
 
 A rule can apply throughout one subtree even when a skill spans several subtrees. For example, a test project's `AGENTS.md` can specify how to clean up shared fixtures.
 
-For test selection and execution, link from the root `AGENTS.md` to the project's commands, filters and verification requirements. The testing skill covers how to design and review a test, including how to demonstrate that it fails for the intended reason.
+For test selection and execution, link from the root `AGENTS.md` to the project's commands, filters and verification requirements. The [test code skill](canonical_shared_skills/cm-shared-test-code/SKILL.md) covers how to design and review a test, including how to demonstrate that it fails for the intended reason.
 
 ## Discovery and application
 
@@ -22,7 +22,7 @@ Codex discovers project instructions along the path from the repository root to 
 
 The skill description identifies the task. Its `SKILL.md` gives the working instructions and explains when to open each supporting file. Keep shared detail under the skill's `references/` directory and link to it relative to the skill root. For example, a C# change that adds a cached service may call for both dependency-lifetime and cache-consistency guidance. [Agent Skills specification](https://agentskills.io/specification#progressive-disclosure)
 
-A consuming repository can extend a shared skill with its own references. Under the `EngineeringHandbook` convention, the shared skill explicitly directs the agent to the repository-relative file `.agents/project-specific-shared-skill-refs/<skill-name>/INDEX.md` if it exists. The index names concrete triggers and links to local details or project documentation. For example, the testing index can point to the project's cleanup rules when a test writes to its integration database. This uses ordinary workspace file reads. The shared skill owns the lookup instruction, and the consuming repository owns the index and its contents.
+A consuming repository can extend a shared skill with its own references. Under the `EngineeringHandbook` convention, the shared skill explicitly directs the agent to the repository-relative file `.agents/project-specific-shared-skill-refs/<skill-name>/INDEX.md` if it exists. The index names concrete triggers and links to local details or project documentation. For example, the project index for `cm-shared-test-code` can point to the project's cleanup rules when a test writes to its integration database. This uses ordinary workspace file reads. The shared skill owns the lookup instruction, and the consuming repository owns the index and its contents.
 
 ## Updating consuming repositories
 

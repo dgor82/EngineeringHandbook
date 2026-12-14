@@ -1,12 +1,12 @@
 ---
-name: cm-shared-testing
+name: cm-shared-test-code
 description: >
   Design, write, refactor and review .NET tests. Use when reproducing a bug, adding regression coverage, choosing a test boundary or assessing what the assertions prove.
 ---
 
-# Testing
+# Test code
 
-From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-testing/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
+From the consuming repository root, open `.agents/project-specific-shared-skill-refs/cm-shared-test-code/INDEX.md` if present. Follow the entries relevant to the task, resolving their links from the index directory. Bundled references below are relative to this skill.
 
 Start with the public contract and neighbouring tests. What plausible mistake would the new test catch? Could it still pass if the action never happened? Exercise the action and derive its expected outcome independently of the implementation. For an absence such as zero charges, establish that billing ran and had an opportunity to charge.
 
