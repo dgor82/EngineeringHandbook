@@ -26,10 +26,10 @@ A consuming repository can extend a shared skill with its own references. Under 
 
 ## Updating consuming repositories
 
-The maintainer keeps the current list of local checkouts in `~/.config/daniels_engineering_handbook/consuming_repos.md`. Consult it when propagating changes to [shared skills](canonical_shared_skills/) or [shared agents (runners)](canonical_shared_agents/). Update the copies manually in the listed repositories that use the affected skill or runner.
+Use [cm-project-update-local-repos](../.agents/skills/cm-project-update-local-repos/SKILL.md) to propagate shared skill and runner changes to local consuming repositories.
 
 ## Defined Agents (Runners)
 
-Keep the canonical TOML definitions for custom subagents in [canonical_shared_agents](canonical_shared_agents/). Copy them verbatim by hand into the consuming repository’s `.codex/agents/` directory. Use the same runner name in the filename and the TOML `name` field. [Codex custom agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
+Keep the canonical TOML definitions for custom subagents in [canonical_shared_agents](canonical_shared_agents/). The consuming repository’s `.codex/agents/` directory holds verbatim copies. Use the same runner name in the filename and the TOML `name` field. [Codex custom agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agent-file-schema)
 
 In the consuming repository’s `AGENTS.md` or skills, say when to delegate and name the subagent to spawn. Give the subagent the repository root or working directory and a concrete question, review scope or exact command as applicable. Include prerequisites and expected output paths for verification commands. The subagent returns evidence and blockers, and the parent interprets the result and owns remediation. [Codex delegation triggers](https://learn.chatgpt.com/docs/agent-configuration/subagents#triggering-subagent-workflows)
