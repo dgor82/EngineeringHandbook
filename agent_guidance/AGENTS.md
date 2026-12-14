@@ -26,7 +26,7 @@ A consuming repository can extend a shared skill with its own references. Under 
 
 ## Updating consuming repositories
 
-The maintainer copies and updates [shared skills](canonical_shared_skills/) and [shared agnets (runners)](canonical_shared_agents/) manually in the repositories that use them (or makes changes to these files simultaneously across repos). The small number of local checkouts and the expected stability of the shared guidance keep this manageable.
+The maintainer keeps the current list of local checkouts in `~/.config/daniels_engineering_handbook/consuming_repos.md`. Consult it when propagating changes to [shared skills](canonical_shared_skills/) or [shared agents (runners)](canonical_shared_agents/). Update the copies manually in the listed repositories that use the affected skill or runner.
 
 ## Defined Agents (Runners)
 
