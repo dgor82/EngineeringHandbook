@@ -94,6 +94,8 @@ An offline use-case suite can replace repetitive manual click-throughs for the c
 
 Component tests cover collaboration across real application classes while replacing external dependencies. That breadth helps when an outcome depends on several classes working together, though a failure can take longer to localise. Pure unit tests can cover detailed cases rapidly. Real services, databases or devices add setup and variability, which are worthwhile when their behaviour is part of the result.
 
+For example, suppose a coupon expires at midnight. Fast unit tests can check the rule just before, at and just after midnight. They can all pass while a database query still includes the coupon at midnight because it uses `>=` where the rule requires `>`. A focused integration test against the database can expose that discrepancy as soon as the query changes. [Selecting and running tests](../../actionable_style_guide/testing.md#selecting-and-running-tests)
+
 Using C# across CheckMade's automated tests lets engineers share typed fixtures, helpers and IDE tooling. A separate scripting stack or BDD syntax can look simpler for one end-to-end scenario. Its setup, cleanup and diagnostics still have to evolve with the application as scenarios accumulate.
 
 ### Test setup and parallelism

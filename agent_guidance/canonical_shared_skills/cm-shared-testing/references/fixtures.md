@@ -15,4 +15,4 @@
 - Use `NullLogger<T>` instead of `Mock<ILogger<T>>` when not verifying log calls.
 - Construct domain values with the same named factories or initial values that production code uses.
 
-Build an endpoint fake from a sanitised response to the exact production request shape. Validate the outgoing request and serve its matching response. Look for an existing faithful fake when a device or service is difficult to simulate. Recordings make repeated runs cheap. Keep a live contract check for drift and schedule it from the last successful verification, accounting for cost and side effects even through an intermediate service.
+Build an endpoint fake from a sanitised response to the exact production request shape. Validate the outgoing request and serve its matching response. Look for an existing faithful fake when a device or service is difficult to simulate. Pair the fake with a contract test that can detect drift in the real service.

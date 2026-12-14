@@ -8,7 +8,9 @@
 | A skill | When a recognisable task calls for a procedure or focused expertise. A skill can be shared across repositories or owned by one project. | Designing a regression test, modifying an Avalonia view or reviewing a C# change. |
 | Project documentation | When the agent needs the authoritative description of an architecture, component or domain contract. Link to the relevant section from the applicable skill or instructions. | A design-system component's states, tokens and reference implementation. |
 
-A rule can apply throughout one subtree even when a skill spans several subtrees. For example, the tests' `AGENTS.md` can name the repository's runner, while the testing skill explains how to choose a test boundary. A database integration test uses both.
+A rule can apply throughout one subtree even when a skill spans several subtrees. For example, a test project's `AGENTS.md` can specify how to clean up shared fixtures.
+
+For test selection and execution, link from the root `AGENTS.md` to the project's commands, filters and verification requirements. The testing skill covers how to design and review a test, including how to demonstrate that it fails for the intended reason.
 
 ## Discovery and application
 
