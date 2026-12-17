@@ -27,6 +27,13 @@ The parent agent owns remediation and final verification.
 - Settle factual questions from the available evidence and make routine implementation decisions independently. Involve the owner when the remaining choices materially affect what people receive, the risk they bear, or the cost of owning the result.
 - When the user repeats a requirement or points out a missed outcome, reopen the relevant files or recheck the actual result before replying. Inspect the specific discrepancy they raised.
 - For a batch review or conversion, establish how to identify unfinished items. If completing an item leaves it unchanged, record completion against a bounded input list. Verify the results and stop to investigate if repeated passes make no progress.
-- Prefer fast, focused unit tests during iteration. Run targeted integration tests when they cover risks the unit tests miss. For substantial changes, run the full suite once on the final candidate. Follow the project's verification gates.
 - Before reporting completion, check the promised result where its recipient will encounter it. Say what you verified and identify any consequential uncertainty.
-- For a handoff, use the existing task record when available. Capture the agreed outcome, decisions, evidence, outstanding work (including cleanup), and the first action to take. Name who will collect any pending job result.
+- For a handoff, use the existing task record when available. Capture the agreed outcome, decisions, evidence, outstanding work (including cleanup), and the first action to take. Name who will collect any pending job result. Keep execution notes, verification logs and review history out of requirements files.
+
+## Implementation
+
+- Work from the agreed requirements file or the user's request. Check assumptions against the current system and trace affected consumers. Choose and revise your own implementation sequence. Resolve material conflicts with the owner before changing the agreed outcome.
+- When implementing a requirements file, create cohesive, independently buildable commits at natural review boundaries. Choose messages that describe the actual changes and preserve unrelated work. Respect any limits on commits in the request or file.
+- Derive tests independently from the required behaviour. Enumerate meaningful combinations for small finite rules. Consider property-based tests for large input spaces, interacting conditions and operation sequences.
+- Prefer fast, focused unit tests during iteration. Run targeted integration tests when a real boundary matters and repeat expensive checks only when the risk or evidence changes. For substantial changes, run the full suite only for final checks. Follow the project's verification gates.
+- Check every material requirement against the delivered behaviour. Report evidence and remaining gaps. Treat delivered requirements files as historical records (i.e. don't try keeping old ones updated) and keep current contracts in maintained documentation (principally that's the code itself plus Wikis for selected documentation for projects that have a dedicated Wiki).

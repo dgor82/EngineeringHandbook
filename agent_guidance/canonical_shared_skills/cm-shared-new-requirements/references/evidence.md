@@ -2,7 +2,7 @@
 
 ## Compare tools on the intended workload
 
-Check the supported offering, retirement plans, dependencies and recurring costs. Use the documentation index to find the contract and the exact option that controls the behaviour. Mark inferences and scope observed differences to the version and settings tested. Benchmark the task the customer values, including startup time, hardware, settings, how memory was measured and any paid calls made indirectly.
+Check which versions the provider supports, any announced end-of-support or shutdown dates, dependencies and recurring costs. Use the documentation index to find the contract and the exact option that controls the behaviour. Mark inferences and scope observed differences to the version and settings tested. Benchmark the task the customer values, including startup time, hardware, settings, how memory was measured and any paid calls made indirectly.
 
 ## Preserve meaning through a transformation
 

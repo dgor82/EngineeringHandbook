@@ -15,6 +15,7 @@
     - [4. Acceptance Tests](#4-acceptance-tests)
   - [Test Implementation Guide](#test-implementation-guide)
     - [Focus on Potential Failures](#focus-on-potential-failures)
+    - [Examples and Properties](#examples-and-properties)
     - [Test Code](#test-code)
     - [DI Container/Fixtures](#di-containerfixtures)
     - [Regression and Timing Checks](#regression-and-timing-checks)
@@ -78,6 +79,14 @@ Use use-case tests, system-integration tests and manual click-throughs as needed
 - Name a plausible production mistake each test would catch. Strengthen weak tests that provide the sole check of a requirement. Before merging or removing cases, check that the projects and filters used for release still cover that failure.
 - Judge coverage by the behaviours the assertions distinguish. When reviewing a change, look for affected behaviour and failure paths even if the diff contains no tests. See [coverage trade-offs](../background_and_deep_dives/engineering_concepts/testing_tradeoffs.md#why-no-test-coverage-tools).
 - Choose when to write tests during feature development. When writing a test first, see it fail for the intended reason and pass after implementation. For a bug fix, establish the regression before editing production code.
+
+### Examples and Properties
+
+Derive expected results from the business rule independently of the implementation. For a small decision table, enumerate the meaningful combinations in a theory. For example, cover both used and unused vouchers before, at and after expiry. A used voucher at expiry establishes which rejection takes priority.
+
+Consider property-based testing when the inputs or operation sequences are too numerous to enumerate and a rule holds across them. For example, generate additions, selections, edits and removals. After each operation, any selection must refer to an existing item. Always clearing the selection would satisfy that rule, so also check that editing an unrelated item preserves the selection.
+
+Check that generated cases actually exercise the conditions, including awkward boundaries. Shrink a failure to a small reproducible example and retain enough information to replay it. Generated cases can expose a counterexample without proving the rule for every input. Use a controlled concurrency test when the guarantee depends on overlapping operations.
 
 ### Test Code
 

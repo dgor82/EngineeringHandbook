@@ -1,0 +1,6 @@
+interface:
+  display_name: "New Requirements"
+  short_description: "Explore a change and agree verifiable requirements"
+  default_prompt: "Use $cm-shared-new-requirements to explore this change with me and capture the agreed requirements."
+policy:
+  allow_implicit_invocation: false

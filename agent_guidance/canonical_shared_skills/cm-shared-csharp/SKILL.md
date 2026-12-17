@@ -46,7 +46,7 @@ Each C# reference appears once in this index. Open each matching reference as it
 - Adding a feature slice, choosing a paradigm, or changing layers, visibility or composition → [Architecture and domain boundaries](references/architecture.md).
 - Placing domain logic, factories, coordinators or utility methods → [Behaviour ownership](references/behaviour-ownership.md).
 - Extracting helpers, organising large types and extension methods, or optimising a hot path → [Refactoring and type organisation](references/refactoring.md).
-- Choosing a domain type, changing construction or validation, or adding an enum member or editing an enum switch → [Domain types and validation](references/domain-types.md).
+- Choosing a domain type, modelling states or outcomes with discriminated unions or closed hierarchies, changing construction or validation, or updating enums and their switches → [Domain types and validation](references/domain-types.md).
 - Implementing equality, comparing nullable operands or choosing collection key semantics → [Equality and comparers](references/equality.md).
 - Adding a service, choosing a dependency or delegate, changing registrations, disposal or background work → [Dependency injection and lifetimes](references/dependencies.md).
 - Passing navigation data or reusing a screen instance → [ViewModel lifetimes](references/navigation-lifetimes.md).

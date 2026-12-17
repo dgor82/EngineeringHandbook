@@ -28,3 +28,9 @@ Notes:
 - All record types are pure compile-time constructs. They compile down to regular classes or structs plus additional synthesised convenience members (like `ToString()` for pretty printing, a deconstructor, and the methods needed for non-destructive mutation).
 - Careful: counter-intuitively, `record structs` are fully mutable when not used with the `readonly` keyword. 
 
+### Mutually exclusive cases
+
+On .NET 11 and later, [C# 15](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-15) offers two ways to model a fixed set of alternatives. For example, an approval carries a reference and a rejection carries a reason. With `union Decision(Approved, Rejected);`, each case owns its data. A single record with two optional fields would also admit both fields at once. An enum suffices when only the label varies.
+
+A `closed` base class or record fits cases that share state or behaviour through inheritance. All direct subclasses belong to the declaring assembly. In either design, an explicit `switch` arm per case lets the compiler flag a missing case when the model grows. One subtlety of a [native union](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/union) is that its default value can contain `null` even when every case is non-nullable.
+

@@ -16,6 +16,7 @@ Use the project's test framework. The examples use xUnit and Moq. Read the guida
 
 - Reproducing a defect, writing a failing test first or investigating a false pass → [Reproduction and regression](references/regressions.md).
 - Choosing a test level, finding missing coverage or deciding which dependency to exercise → [Test boundaries and coverage](references/boundaries.md).
+- Choosing examples, enumerating combinations or generating inputs and sequences → [Examples and properties](references/properties.md).
 - Setting up mocks, shared fixtures, per-test scopes, seeded data or domain values → [Fixtures and test data](references/fixtures.md).
 - Organising a test class, grouping cases or extracting shared helpers → [Test structure](references/structure.md).
 - Naming a unit or integration test → [Test names](references/naming.md).

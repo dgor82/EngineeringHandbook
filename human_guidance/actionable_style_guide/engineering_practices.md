@@ -38,17 +38,21 @@ See [test brittleness and evolution](../background_and_deep_dives/engineering_co
 
 ## Design Decisions
 
-Start substantial feature designs with the problem and how to tell whether it is solved. Trace the affected code and data to check assumptions. Work through the relevant contracts, failure paths, tests and rollout risks. Capture the decision, rationale, alternatives, open questions and verification approach in a short architecture decision record.
+Start substantial feature designs with the problem and how to tell whether it is solved. Trace the affected code and data to check assumptions. Work through the relevant contracts, failure paths, tests and rollout risks. Capture the agreed behaviour and its acceptance criteria in a requirements file. Use a short architecture decision record for choices with lasting implications across features. Explain the context, alternatives and consequences.
 
 For a proposed feature, compare the smallest useful change with keeping the current behaviour. Describe the cost of the problem today and who gains or gives something up under each option. A sketch can settle a choice about appearance. An edge case needs a product decision when it can occur and the outcome matters to someone.
 
-Keep an owner's governing principle with the requirements it spans. Record inferred requirements, breaking changes and what remains an implementation choice. Give each task an observable completion condition. An export that opens as CSV demonstrates one requirement. Selecting a table and checking its exported rows demonstrates another. When a plan changes, correct the earliest affected requirement, design or task. On retiring a spec, compare it with the delivered behaviour, transfer surviving reasons and operating instructions, preserve the original in version history and check incoming links.
+Keep an owner's governing principle with the requirements it spans. Distinguish settled decisions from assumptions and recommendations. Resolve conflicts with existing behaviour explicitly, including who will experience a breaking change. Agree how to observe success. For example, an export that opens as CSV demonstrates one requirement. Selecting a table and checking its exported rows demonstrates another.
+
+For each business rule, identify the cases it covers, the conditions and the guarantee. Ask which wrong answer would still satisfy it. For example, requiring every returned record to match a search admits an empty result. Requiring every matching record to appear admits an unfiltered result. Together, the two rules determine membership. Decide separately whether duplicates, order and pagination matter.
+
+Use types to rule out invalid states where practical. For a workflow, check the initial and restored states and how each transition preserves the invariants. Try actions in sequence, including failures and retries. A rule that holds after each sequential update may still fail when two writers read the same original state. See [examples and properties](testing.md#examples-and-properties).
 
 When comparing tools, use the customer's workload and representative settings. Report hardware, startup cost, measurement method, service calls, support lifetime and recurring costs. For a transformation, check the meaning of the result at its destination, including units, source identity and uncertainties in the original. For a score that controls a product action, define the evidence and consequence up front. Calibrate the threshold on independently labelled examples according to the cost of each kind of error. Keep blocking outcomes visible individually.
 
 ## Code Review
 
-Read the diff alongside its callers, contracts and dependency registrations. Check affected failure paths and what the tests actually prove, including behaviour whose tests are missing from the diff. Give each finding a location, a concrete consequence and a suggested correction. State any relevant scope you could not verify.
+Start with the requirements file or the original request and any agreed changes. Trace each promised outcome to the implementation and its evidence. An omitted requirement can leave no trace in the diff. Read the diff alongside its callers, contracts and dependency registrations. Check affected failure paths and what the tests actually prove, including behaviour whose tests are missing from the diff. Give each finding a location, a concrete consequence and a suggested correction. State any relevant scope you could not verify.
 
 ## CI/CD
 
