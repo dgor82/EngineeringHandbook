@@ -51,7 +51,7 @@ sync_checkout() (
 
     git apply --index "$patch"
     git diff --cached --check
-    git diff --cached --binary --no-ext-diff --src-prefix=a/ --dst-prefix=b/ |
+    git diff --cached --binary --full-index --no-ext-diff --src-prefix=a/ --dst-prefix=b/ |
         cmp - "$patch" || fail "Staged changes differ from preview."
     tree=$(git write-tree)
     git commit -m "Sync shared guidance from EngineeringHandbook"

@@ -110,7 +110,7 @@ def make_patch(repo, edits):
         for dest, data in edits.items():
             if data is not None and not (repo / dest).exists():
                 git(temp, 'add', '-N', '-f', '--', dest)
-        return git(temp, 'diff', '--binary', '--no-ext-diff', '--src-prefix=a/', '--dst-prefix=b/')
+        return git(temp, 'diff', '--binary', '--full-index', '--no-ext-diff', '--src-prefix=a/', '--dst-prefix=b/')
 
 
 def prepare(repo, catalogue, batch, number):
