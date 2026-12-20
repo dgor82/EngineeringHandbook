@@ -26,7 +26,7 @@ A consuming repository can extend a shared skill with its own references. Under 
 
 ## Updating consuming repositories
 
-Use [cm-project-update-local-repos](../.agents/skills/cm-project-update-local-repos/SKILL.md) to sync the root `AGENTS.md` template, all shared skills and runners. The maintainer runs the Git commands for all affected checkouts in one terminal session.
+Use [cm-project-update-local-repos](../.agents/skills/cm-project-update-local-repos/SKILL.md) to sync the root `AGENTS.md` template, all shared skills and runners. Review the proposed branches and changes together. The maintainer runs one generated command to apply and commit the updates. Checkouts with an upstream also pull and push.
 
 ## Defined Agents (Runners)
 

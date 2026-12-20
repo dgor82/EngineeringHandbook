@@ -1,22 +1,17 @@
 ---
 name: cm-project-update-local-repos
-description: Guide the maintainer through syncing EngineeringHandbook root guidance, all shared skills and runners across local consuming repositories in one terminal session.
+description: Preview EngineeringHandbook guidance updates across local consuming repositories and prepare one Bash command for the maintainer to sync them.
 ---
 
 # Update local consuming repositories
 
-Read `~/.config/daniels_engineering_handbook/consuming_repos.md`. Respect any narrower scope the user requests. Inspect each checkout's applicable instructions, branch, upstream, working tree and index. Compare guidance read-only using the rules below. Summarise proposed changes per checkout. Report missing and unchanged checkouts separately.
+Run `python3 .agents/skills/cm-project-update-local-repos/preflight.py` from EngineeringHandbook. It reads one backtick-quoted checkout path per bullet from `~/.config/daniels_engineering_handbook/consuming_repos.md`. Pass explicit checkout paths for a narrower scope or a list supplied by the maintainer. Use Python 3.9+ and a committed handbook revision.
 
-## One terminal session
+Review the applicable checkout instructions and the generated patches against the rules below. Check each branch and identify local commits and upstream destinations. Include repositories without remotes for local commits. Resolve missing upstreams in repositories with remotes before including them. Report the scope, branches, changes, skipped sections and blockers together. Resolve ambiguous destinations with the maintainer or exclude them by regenerating the batch for the remaining paths.
 
-Work through affected checkouts one at a time. The maintainer runs the Git commands. You apply and verify the guidance edits between pull and review. Give each step separately, substituting actual shell-quoted absolute paths, branch names and file lists. Wait for the maintainer to signal completion and inspect local state yourself after each step.
+When ready, give the maintainer the command printed by the helper to run from EngineeringHandbook, preserving the `${TMPDIR%/}` expression when present. Running [sync-guidance.sh](../../../src/sync-guidance.sh) approves the preview. The script checks each checkout, applies its patch and commits. For tracked branches it first pulls fast-forward only and pushes after verifying the commit. Successful batches are deleted. Failed batches remain for inspection. Leave execution to the maintainer.
 
-1. **Confirm the branch.** Give `git -C <repo> status --short --branch` and `git -C <repo> branch -vv`. Ask the maintainer to confirm the intended branch and upstream before giving the pull command. After a branch switch, repeat the check and comparison.
-2. **Pull.** Give `git -C <repo> pull --no-rebase --ff-only`. Verify success and the confirmed branch. Re-read applicable instructions and recompute the changes against the pulled files. Skip the remaining steps if already current.
-3. **Apply and review.** Make the edits below and verify each copy against the handbook. Summarise the diff and flag unresolved paths. Give `git -C <repo> status --short`, then `git -C <repo> add -- <changed-files>` and `git -C <repo> diff --cached -- <changed-files>` for review. List individual added, modified and deleted files, including both sides of renames.
-4. **Commit and push.** Check that the staged diff contains exactly the reviewed update. After approval, give `git -C <repo> commit -m '<specific summary>' -- <changed-files> && git -C <repo> push <remote> HEAD:refs/heads/<confirmed-upstream-branch>`. Verify the commit, push result and final status before moving on.
-
-Preserve existing work. Pause for a decision on a detached HEAD, missing or unexpected upstream, unrelated unpushed commits, staged changes or overlapping edits. Explain what would be included in a push. On failure, resolve the issue with the maintainer or defer that checkout. Never reset, stash, force-push or silently choose a branch. Finish with the outcome for each checkout and any outstanding work.
+After execution, verify each commit and working tree, plus the upstream for each push. Report outstanding work. Inspect failed checkouts for staged edits or unpushed commits before preparing another batch.
 
 ## Root AGENTS.md
 
