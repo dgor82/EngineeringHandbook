@@ -10,7 +10,7 @@
 
 A rule can apply throughout one subtree even when a skill spans several subtrees. For example, a test project's `AGENTS.md` can specify how to clean up shared fixtures.
 
-For test selection and execution, link from the root `AGENTS.md` to the project's commands, filters and verification requirements. The [test code skill](canonical_shared_skills/cm-shared-test-code/SKILL.md) covers how to design and review a test, including how to demonstrate that it fails for the intended reason.
+For test selection and execution, link from the root `AGENTS.md` to the project's commands, filters and verification requirements.
 
 ## Discovery and application
 

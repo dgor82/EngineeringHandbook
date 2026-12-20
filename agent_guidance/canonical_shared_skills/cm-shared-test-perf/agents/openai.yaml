@@ -1,0 +1,6 @@
+interface:
+  display_name: "Test Performance"
+  short_description: "Profile and speed up .NET tests while preserving coverage"
+  default_prompt: "Use $cm-shared-test-perf to find what slows down this test suite and verify that any optimisation preserves the behaviours it checks."
+policy:
+  allow_implicit_invocation: false

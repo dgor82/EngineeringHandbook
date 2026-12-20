@@ -29,7 +29,7 @@ Test the observable behaviour that callers and users rely on. Use the smallest b
 
 ### 1. Unit Tests
 
-Keep unit tests fast and independent of the database, network and other external systems. Test through the existing public API. If testing is difficult, check whether the proposed design change would improve production code on its own merits.
+Keep unit tests fast and independent of the database, network and other external systems. Use a stable production entry point at the layer under test. Preserve encapsulation. If testing is difficult, check whether the proposed design change would improve production code on its own merits. For example, separating environment discovery from application execution makes the host's responsibilities explicit.
 
 #### 1.1 Functional-Unit Tests
 
@@ -61,7 +61,7 @@ Exercise a specific integration point with the relevant real dependency, such as
 
 #### 3.2 System-Integration Tests
 
-Run a small set of core flows through the composed application without the GUI, with real dependencies and representative configuration. Assert the end result. Use the application entry point when checking startup or wiring. Where release verification calls for a production check, follow the project's procedure for test data and side effects.
+Run a small set of core flows through the composed application without the GUI, with real dependencies and representative configuration. Assert the end result. Exercise the production composition root to check wiring. Launch the application when the behaviour depends on the host, for example to verify the exit status a script receives. Where release verification calls for a production check, follow the project's procedure for test data and side effects.
 
 ### 4. Acceptance Tests
 
@@ -76,6 +76,7 @@ Use use-case tests, system-integration tests and manual click-throughs as needed
 ### Focus on Potential Failures
 
 - Exercise changed behaviour, including affected failure paths. Check invalid inputs, broken assumptions, dependency outages, timeouts, retries and resource limits where they matter. Verify that errors give the caller enough information to act.
+- Count expensive operations hidden in fixtures and helpers, including repeated steps within one scenario. Ask which failure each operation can expose. Keep representative checks at that boundary and exercise the other cases more cheaply. [Test setup and parallelism](../background_and_deep_dives/engineering_concepts/testing_tradeoffs.md#test-setup-and-parallelism)
 - Name a plausible production mistake each test would catch. Strengthen weak tests that provide the sole check of a requirement. Before merging or removing cases, check that the projects and filters used for release still cover that failure.
 - Judge coverage by the behaviours the assertions distinguish. When reviewing a change, look for affected behaviour and failure paths even if the diff contains no tests. See [coverage trade-offs](../background_and_deep_dives/engineering_concepts/testing_tradeoffs.md#why-no-test-coverage-tools).
 - Choose when to write tests during feature development. When writing a test first, see it fail for the intended reason and pass after implementation. For a bug fix, establish the regression before editing production code.
