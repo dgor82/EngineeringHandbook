@@ -1,13 +1,22 @@
 ---
 name: cm-project-update-local-repos
-description: Sync EngineeringHandbook guidance in root AGENTS.md files and update installed shared skills and runners across all listed local consuming repositories.
+description: Guide the maintainer through syncing EngineeringHandbook root guidance, all shared skills and runners across local consuming repositories in one terminal session.
 ---
 
 # Update local consuming repositories
 
-Read the maintainer’s checkout list at `~/.config/daniels_engineering_handbook/consuming_repos.md`. Visit every listed checkout, read its applicable `AGENTS.md` files and inspect its Git status before editing.
+Read `~/.config/daniels_engineering_handbook/consuming_repos.md`. Respect any narrower scope the user requests. Inspect each checkout's applicable instructions, branch, upstream, working tree and index. Compare guidance read-only using the rules below. Summarise proposed changes per checkout. Report missing and unchanged checkouts separately.
 
-Respect any narrower scope the user requests.
+## One terminal session
+
+Work through affected checkouts one at a time. The maintainer runs the Git commands. You apply and verify the guidance edits between pull and review. Give each step separately, substituting actual shell-quoted absolute paths, branch names and file lists. Wait for the maintainer to signal completion and inspect local state yourself after each step.
+
+1. **Confirm the branch.** Give `git -C <repo> status --short --branch` and `git -C <repo> branch -vv`. Ask the maintainer to confirm the intended branch and upstream before giving the pull command. After a branch switch, repeat the check and comparison.
+2. **Pull.** Give `git -C <repo> pull --no-rebase --ff-only`. Verify success and the confirmed branch. Re-read applicable instructions and recompute the changes against the pulled files. Skip the remaining steps if already current.
+3. **Apply and review.** Make the edits below and verify each copy against the handbook. Summarise the diff and flag unresolved paths. Give `git -C <repo> status --short`, then `git -C <repo> add -- <changed-files>` and `git -C <repo> diff --cached -- <changed-files>` for review. List individual added, modified and deleted files, including both sides of renames.
+4. **Commit and push.** Check that the staged diff contains exactly the reviewed update. After approval, give `git -C <repo> commit -m '<specific summary>' -- <changed-files> && git -C <repo> push <remote> HEAD:refs/heads/<confirmed-upstream-branch>`. Verify the commit, push result and final status before moving on.
+
+Preserve existing work. Pause for a decision on a detached HEAD, missing or unexpected upstream, unrelated unpushed commits, staged changes or overlapping edits. Explain what would be included in a push. On failure, resolve the issue with the maintainer or defer that checkout. Never reset, stash, force-push or silently choose a branch. Finish with the outcome for each checkout and any outstanding work.
 
 ## Root AGENTS.md
 
@@ -17,17 +26,11 @@ Compare the entire section body with `agent_guidance/root-agents-template.md`, n
 
 ## Shared skills and runners
 
-Update only shared skills and runners that already exist in the consuming checkout. A skill is installed if its destination directory contains a `SKILL.md`. A runner is installed if its destination TOML file exists. Skip any skill or runner with no installed copy, even if it appears in the repository guidance.
-
 | Canonical source in EngineeringHandbook | Destination in each consumer |
 |---|---|
 | `agent_guidance/canonical_shared_skills/<skill-name>/` | `.agents/skills/<skill-name>/` |
 | `agent_guidance/canonical_shared_agents/<runner-name>.toml` | `.codex/agents/<runner-name>.toml` |
 
-Compare each installed copy with the handbook and apply the missing canonical changes. Within an installed skill, add, rename or remove bundled files as required by the canonical change. Keep runner TOML copies verbatim. Leave project-owned skills and `.agents/project-specific-shared-skill-refs/` alone.
+Sync all canonical skills and runners to each checkout. Match each skill’s complete directory to the handbook, including file additions, renames and deletions. Copy runner TOML files verbatim.
 
-## All updates
-
-Preserve existing staged and working-tree changes. If an overlapping edit prevents a clean update, report the affected path and continue with the other updates. Leave the applied changes unstaged.
-
-Verify each updated copy against the canonical files or the requested diff and inspect the resulting Git changes. Report the outcome for every listed checkout, including any missing checkout, unresolved overlap or write restriction.
+Preserve project-owned skills, runners and `.agents/project-specific-shared-skill-refs/`. Report name collisions and conflicting local edits and leave the affected paths untouched.
