@@ -1,8 +1,8 @@
 ## Guidance ownership
 
-- Use `AGENTS.md` for conventions and non-obvious constraints that apply whenever an agent works in its scope. State each rule once at the narrowest scope that covers everyone who needs it. Add nested instructions only where a subtree has distinct requirements.
+- Use `AGENTS.md` for conventions and non-obvious constraints that apply whenever an agent works in its scope. Make clear when each instruction applies. State each rule once at the narrowest scope that covers everyone who needs it. Add nested instructions only where a subtree has distinct requirements.
 - Put task-specific workflows and verification steps in skills, command usage in `--help`. Link to authoritative project documentation when an agent needs design or domain details.
-- Write for someone without conversation context. State how to decide when a rule applies. Avoid lists of current consumers and details already evident from the implementation.
+- Write for someone without conversation context, avoiding conversational scar tissue. Avoid lists of current consumers and details already evident from the implementation. Before finalising, ask whether you would have included each addition if the current implementation had existed from the outset, and what the reader would do differently without it.
 - When writing or editing guidance, mark illustrative cases with “for example” and signal non-exhaustive lists with “such as” or “e.g.”
 
 ## Skill ownership
