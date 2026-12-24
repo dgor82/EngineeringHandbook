@@ -16,6 +16,7 @@ Trace affected callers and preserve the input, equality, mutability and failure 
 
 - Always give booleans a prefix, such as `Is`, `Has` or `Can`. Name delegates with verbs and factory methods with `Create` or `Build`. Omit the `Async` suffix on async methods.
 - Seal classes by default and document intended inheritance. Mark non-capturing lambdas `static`. Use braces on conditionals and loops, including single-line bodies.
+- Prefer declarative LINQ expressions for sequence transformations, filtering, aggregation and queries where they express intent more clearly than imperative loops. Keep predicates and projections free of side effects. Prefer explicit loops for stateful processing and sequencing side effects.
 - Use US English in code and UK English in user-facing copy.
 
 ## Refactoring as you implement
