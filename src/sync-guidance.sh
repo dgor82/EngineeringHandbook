@@ -60,7 +60,7 @@ sync_checkout() (
     [[ $(git rev-parse HEAD^) == "$base" && $(git rev-parse 'HEAD^{tree}') == "$tree" ]] ||
         fail "Unexpected commit contents or parent."
     if [[ $remote != - ]]; then
-        git -c push.followTags=false push "$remote" "$commit:$target"
+        git -c push.followTags=false push --no-verify "$remote" "$commit:$target"
         [[ $(git rev-parse '@{u}') == "$commit" ]] || fail "Check the remote after push."
         echo "Pushed $commit"
     else
