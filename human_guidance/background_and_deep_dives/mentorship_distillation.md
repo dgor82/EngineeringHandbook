@@ -84,7 +84,7 @@ Daniel describes how exploring Scheme, Rust and Smalltalk changed the questions 
 
 ### The Evolution of Code Review
 
-For example, the CheckMade [continuous integration workflow](../../../CheckMadeWiki/devOPs/cicd/cicd_workflow.md) (no public access) includes specific practices around code reviews and branch management, but understanding the historical context adds valuable perspective:
+For example, the CheckMade [continuous integration workflow](../../../../_CheckMadeLtd_GitHub/CheckMadeWiki/devOPs/cicd/cicd_workflow.md) (no public access) includes specific practices around code reviews and branch management, but understanding the historical context adds valuable perspective:
 
 The pull request (PR) workflow now common across the industry originated with GitHub's need to handle submissions from unknown contributors to open source projects. Before this, established teams used different review mechanisms ranging from pair programming to post-commit reviews.
 
